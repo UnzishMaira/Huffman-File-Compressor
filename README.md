@@ -1,2 +1,1 @@
-# Huffman-File-Compressor
-A C++ implementation of Huffman Encoding for file compression, developed as a 3rd-semester DSA project at Bahria University."
+"This is a C++ implementation of Huffman Encoding developed for my 3rd-semester DSA course at Bahria University. It compresses data using frequency-based prefix coding.".

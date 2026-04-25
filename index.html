@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Huffman Project</title>
+    <link rel="stylesheet" href="style.css">
+     
+</head>
+<body>
+    <div class="container">
+        <h1>HUFFMAN <span class="highlight">VISUALIZER</span></h1>
+        
+     <div class="card">
+            <label>1. INPUT TEXT (Read from file/user)</label>
+            
+            <div style="margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                <input type="file" id="fileInput" accept=".txt" style="display: none;">
+                
+                <label for="fileInput" class="secondary-btn" style="cursor: pointer; margin: 0;">
+                    CHOOSE FILE
+                </label>
+                
+                <span id="fileName" style="font-size: 0.9em; opacity: 0.8; font-style: italic;">
+                    No file selected
+                </span>
+            </div>
+
+            <textarea id="inputText" placeholder="Type here or upload a file..."></textarea>
+            <button onclick="runCompression()">COMPRESS</button>
+        </div>
+        <div class="grid-row">
+            <div class="card half-width">
+                <label>2-4 FREQUENCY & CODES TABLE</label>
+                <div class="table-container">
+                    <table id="codeTable">
+                        <thead>
+                            <tr>
+                                <th>Char </th>
+                                <th>Freq</th>
+                                <th>Huffman Code</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card half-width">
+                <label>8. COMPRESSION STATISTICS</label>
+                <div class="stats-box">
+                    <p>Original Size: <span id="origSize" class="val">0</span> bits</p>
+                    <p>Compressed Size: <span id="compSize" class="val">0</span> bits</p>
+                    <p>Compression Ratio: <span id="ratio" class="highlight val">0%</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <label>5. ENCODED BINARY</label>
+            <div id="binaryOutput" class="binary-box">...</div>
+            <br>
+            <label>6. FILE HANDLING</label>
+            <button class="secondary-btn" onclick="downloadFile()">DOWNLOAD "encoded_output.txt"</button>
+        </div>
+
+        <div class="card verify-card">
+            <label>7. DECODING / DECOMPRESSION</label>
+            <p>Test the integrity by converting binary back to text.</p>
+            <button class="secondary-btn" onclick="runDecoding()">DECODE BINARY</button>
+            <div id="decodedOutput" class="decoded-text"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
